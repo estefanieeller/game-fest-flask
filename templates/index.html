@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Game Fest 2026{% endblock %}
+
+{% block content %}
+<header class="hero d-flex align-items-center position-relative overflow-hidden">
+  <div class="hero-glow hero-glow-purple"></div>
+  <div class="hero-glow hero-glow-cyan"></div>
+
+  <div class="container position-relative z-1 text-center py-5">
+    <div class="d-inline-block mb-4 px-4 py-2 rounded-pill border border-cyan-soft bg-cyan-soft text-neonCyan fw-semibold small animate-float">
+      🚀 O MAIOR EVENTO GAMER DA DÉCADA
+    </div>
+
+    <h1 class="display-2 font-gamer fw-black text-white mb-4">
+      WELCOME TO<br>
+      <span class="gradient-text text-glow-purple">GAME FEST 26</span>
+    </h1>
+
+    <p class="lead text-secondary mx-auto hero-copy mb-5">
+      Junte-se a milhares de jogadores para campeonatos épicos, lançamentos exclusivos,
+      meet &amp; greets e muita diversão! 🕹️✨
+    </p>
+
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+      <a href="{{ url_for('ingressos') }}" class="btn btn-scifi btn-gradient-pink btn-lg px-4 py-3 font-gamer fw-bold">
+        GARANTIR MEU LUGAR 🎟️
+      </a>
+      <a href="{{ url_for('campeonatos') }}" class="btn btn-scifi btn-outline-cyan btn-lg px-4 py-3 font-gamer fw-bold">
+        VER CAMPEONATOS 🏆
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Estatísticas em tempo real vindas do banco de dados -->
+<section class="py-4 bg-dark border-top border-bottom border-white-subtle">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="glass-panel p-4 rounded-4">
+          <div class="font-gamer display-5 fw-bold text-neonCyan">{{ total_passes }}</div>
+          <div class="text-secondary small text-uppercase mt-1">Passes Reservados</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-panel p-4 rounded-4">
+          <div class="font-gamer display-5 fw-bold text-neonPurple">{{ total_equipes }}</div>
+          <div class="text-secondary small text-uppercase mt-1">Equipes Inscritas</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-panel p-4 rounded-4">
+          <div class="font-gamer display-5 fw-bold text-neonPink">{{ total_mensagens }}</div>
+          <div class="text-secondary small text-uppercase mt-1">Mensagens no QG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 py-lg-6">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">EXPLORE O <span class="text-neonCyan text-glow-cyan">GAME FEST</span> 🎮</h2>
+      <div class="section-line line-cyan"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-panel content-card h-100 p-4">
+          <div class="card-accent bg-cyan"></div>
+          <h3 class="font-gamer fs-4 text-neonCyan">CRONOGRAMA ÉPICO</h3>
+          <p class="text-secondary">Três dias de programação, palestras, fases decisivas e encerramento com premiação.</p>
+          <a href="{{ url_for('programacao') }}" class="text-neonCyan fw-bold text-decoration-none">Ver programação →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-panel content-card h-100 p-4">
+          <div class="card-accent bg-purple"></div>
+          <h3 class="font-gamer fs-4 text-neonPurple">ARENA DE CAMPEONATOS</h3>
+          <p class="text-secondary">Valorant, EA FC 26 e Street Fighter 6 com formatos competitivos e premiações.</p>
+          <a href="{{ url_for('campeonatos') }}" class="text-neonPurple fw-bold text-decoration-none">Conhecer campeonatos →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-panel content-card h-100 p-4">
+          <div class="card-accent bg-pink"></div>
+          <h3 class="font-gamer fs-4 text-neonPink">ATRAÇÕES ESPECIAIS</h3>
+          <p class="text-secondary">Cosplay, meet &amp; greet, área retro &amp; indie e loot drops exclusivos.</p>
+          <a href="{{ url_for('atracoes') }}" class="text-neonPink fw-bold text-decoration-none">Ver atrações →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-dark border-top border-bottom border-white-subtle">
+  <div class="container text-center">
+    <h2 class="section-title mb-3">GARANTA SEU <span class="text-neonCyan">ACESSO</span> 🎟️</h2>
+    <p class="text-secondary mb-4">Escolha a melhor classe para viver essa aventura épica.</p>
+    <a href="{{ url_for('ingressos') }}" class="btn btn-scifi btn-neon-purple px-5 py-3 font-gamer fw-bold">VER PASSES</a>
+  </div>
+</section>
+
+<section id="contato" class="py-5 py-lg-6">
+  <div class="container">
+    <div class="glass-panel contact-panel mx-auto p-4 p-md-5">
+      <div class="text-center mb-4">
+        <h2 class="section-title">INICIE UM <span class="text-neonCyan">COMUNICADOR</span> 💬</h2>
+        <p class="text-secondary mb-0">Dúvidas sobre o evento, ingressos ou parcerias? Envie sua mensagem.</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('index') }}#contato" class="row g-4" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="col-md-6">
+          {{ form.nome.label(class="form-label text-secondary") }}
+          {{ form.nome(class="form-control gamer-input", placeholder="Ex: Faker") }}
+          {% for error in form.nome.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.email.label(class="form-label text-secondary") }}
+          {{ form.email(class="form-control gamer-input", placeholder="jogador@email.com") }}
+          {% for error in form.email.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-12">
+          {{ form.assunto.label(class="form-label text-secondary") }}
+          {{ form.assunto(class="form-select gamer-input") }}
+          {% for error in form.assunto.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-12">
+          {{ form.mensagem.label(class="form-label text-secondary") }}
+          {{ form.mensagem(class="form-control gamer-input", rows=4, placeholder="Escreva sua mensagem aqui...") }}
+          {% for error in form.mensagem.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-12">
+          {{ form.submit(class="w-100 btn btn-scifi btn-neon-cyan py-3 fw-bold") }}
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

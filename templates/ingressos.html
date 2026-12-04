@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Ingressos | Game Fest 2026{% endblock %}
+
+{% block content %}
+<section class="inner-page py-5 py-lg-6 ticket-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="section-title">GARANTA SEU <span class="text-neonCyan text-glow-cyan">ACESSO</span> 🎟️</h1>
+      <p class="text-secondary">Escolha a melhor classe para você viver essa aventura épica.</p>
+    </div>
+
+    <div class="row g-4 align-items-center justify-content-center mb-5">
+      <div class="col-lg-4">
+        <div class="glass-panel ticket-card h-100 p-4 p-lg-5">
+          <h2 class="font-gamer fs-3">PASSE <span class="text-secondary">BÁSICO</span></h2>
+          <div class="my-4"><span class="display-6 fw-bold">R$ 100</span><span class="text-secondary">/dia</span></div>
+          <ul class="list-unstyled ticket-list text-light">
+            <li>✔️ Acesso ao pavilhão principal</li>
+            <li>✔️ Acesso aos palcos e campeonatos</li>
+            <li class="text-secondary">❌ Acesso Antecipado</li>
+            <li class="text-secondary">❌ Meet &amp; Greet VIP</li>
+          </ul>
+          <button type="button" data-passe="Basico"
+                  class="w-100 btn btn-scifi btn-light-soft py-3 fw-bold btn-selecionar-passe">
+            SELECIONAR BÁSICO
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="ticket-card vip-card h-100 p-4 p-lg-5 position-relative">
+          <div class="popular-badge">MAIS POPULAR</div>
+          <h2 class="font-gamer fs-3">PASSE <span class="text-neonPurple text-glow-purple">VIP</span></h2>
+          <div class="my-4"><span class="display-5 fw-bold">R$ 250</span><span class="text-neonPurple">/dia</span></div>
+          <ul class="list-unstyled ticket-list mb-4">
+            <li>✔️ Tudo do Passe Básico</li>
+            <li>✔️ <strong>Entrada 2h antecipada</strong></li>
+            <li>✔️ Kit Brindes (Camisa + Copo)</li>
+            <li>✔️ Assentos próximos aos palcos</li>
+          </ul>
+          <button type="button" data-passe="VIP"
+                  class="w-100 btn btn-scifi btn-neon-purple py-3 fw-bold btn-selecionar-passe">
+            COMPRAR PASSE VIP
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="glass-panel ticket-card h-100 p-4 p-lg-5">
+          <h2 class="font-gamer fs-3">PASSE <span class="text-neonPink text-glow-pink">LENDA</span></h2>
+          <div class="my-4"><span class="display-6 fw-bold">R$ 500</span><span class="text-neonPink">/3 dias</span></div>
+          <ul class="list-unstyled ticket-list text-light">
+            <li>✔️ <strong>Acesso total aos 3 dias</strong></li>
+            <li>✔️ Entrada VIP + Kit Lenda</li>
+            <li>✔️ <strong>Passe para 1 Meet &amp; Greet</strong></li>
+            <li>✔️ Lounge exclusivo com buffet</li>
+          </ul>
+          <button type="button" data-passe="Lenda"
+                  class="w-100 btn btn-scifi btn-outline-pink py-3 fw-bold btn-selecionar-passe">
+            TORNAR-SE LENDA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulário de Reserva (Flask-WTF) -->
+    <div id="form-reserva" class="glass-panel contact-panel mx-auto p-4 p-md-5 mt-5">
+      <div class="text-center mb-4">
+        <h2 class="font-gamer fs-3 text-neonCyan">FINALIZAR RESERVA DE PASSE</h2>
+        <p class="text-secondary mb-0">Preencha seus dados para gerar seu código de acesso exclusivo.</p>
+      </div>
+
+      <form method="POST" class="row g-4" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="col-md-6">
+          {{ form.nome_completo.label(class="form-label text-secondary") }}
+          {{ form.nome_completo(class="form-control gamer-input", placeholder="Seu nome completo") }}
+          {% for error in form.nome_completo.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-md-6">
+          {{ form.email.label(class="form-label text-secondary") }}
+          {{ form.email(class="form-control gamer-input", placeholder="voce@email.com") }}
+          {% for error in form.email.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-md-8">
+          {{ form.tipo_ingresso.label(class="form-label text-secondary") }}
+          {{ form.tipo_ingresso(class="form-select gamer-input") }}
+          {% for error in form.tipo_ingresso.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-md-4">
+          {{ form.quantidade.label(class="form-label text-secondary") }}
+          {{ form.quantidade(class="form-control gamer-input", min=1, max=10) }}
+          {% for error in form.quantidade.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="col-12">
+          {{ form.submit(class="w-100 btn btn-scifi btn-gradient-pink py-3 fw-bold") }}
+        </div>
+      </form>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('index') }}#contato" class="btn btn-scifi btn-outline-cyan px-4 py-3 fw-bold">
+        DÚVIDAS? FALE CONOSCO 💬
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

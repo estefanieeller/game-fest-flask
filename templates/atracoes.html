@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Atrações | Game Fest 2026{% endblock %}
+
+{% block content %}
+<section class="inner-page py-5 py-lg-6">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="section-title">ATRAÇÕES <span class="text-neonPink text-glow-pink">ESPECIAIS</span> ✨</h1>
+      <p class="text-secondary lead mx-auto section-copy">
+        Muito além dos campeonatos! Explore áreas exclusivas projetadas para a comunidade celebrar a cultura gamer.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for atracao in atracoes %}
+      <div class="col-lg-6">
+        <div class="glass-panel attraction-card h-100 p-4 {{ atracao.borda }}">
+          <div class="attraction-icon {{ atracao.icone_cor }}">{{ atracao.icone }}</div>
+          <div>
+            <h2 class="fs-3 fw-bold">{{ atracao.titulo }}</h2>
+            <p class="text-secondary mb-0">{{ atracao.descricao }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

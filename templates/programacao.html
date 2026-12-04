@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Programação | Game Fest 2026{% endblock %}
+
+{% block content %}
+<section class="inner-page py-5 py-lg-6">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="section-title">CRONOGRAMA <span class="text-neonCyan text-glow-cyan">ÉPICO</span> 📅</h1>
+      <div class="section-line line-cyan"></div>
+      <p class="text-secondary lead mt-3">Três dias de experiências, competição e comunidade.</p>
+
+      <!-- Filtro dinâmico via GET -->
+      <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+        <a href="{{ url_for('programacao', dia='todos') }}"
+           class="btn btn-scifi px-4 py-2 fw-bold {{ 'btn-neon-cyan' if dia_filtro == 'todos' else 'btn-light-soft' }}">
+          Todos os Dias
+        </a>
+        <a href="{{ url_for('programacao', dia='1') }}"
+           class="btn btn-scifi px-4 py-2 fw-bold {{ 'btn-neon-cyan' if dia_filtro == '1' else 'btn-light-soft' }}">
+          Dia 1 - Start
+        </a>
+        <a href="{{ url_for('programacao', dia='2') }}"
+           class="btn btn-scifi px-4 py-2 fw-bold {{ 'btn-neon-purple' if dia_filtro == '2' else 'btn-light-soft' }}">
+          Dia 2 - Battle
+        </a>
+        <a href="{{ url_for('programacao', dia='3') }}"
+           class="btn btn-scifi px-4 py-2 fw-bold {{ 'btn-gradient-pink' if dia_filtro == '3' else 'btn-light-soft' }}">
+          Dia 3 - Boss Fight
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for dia in dias %}
+      <div class="col-lg-4">
+        <div class="glass-panel schedule-card h-100 p-4">
+          <div class="schedule-top {{ dia.cor_barra }}"></div>
+          <h2 class="font-gamer fs-3 {{ dia.cor_texto }}">{{ dia.titulo }}</h2>
+          <p class="text-secondary fw-semibold">{{ dia.data }}</p>
+          <ul class="list-unstyled schedule-list text-light">
+            {% for atividade in dia.atividades %}
+              <li>▶ <span>{{ atividade }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

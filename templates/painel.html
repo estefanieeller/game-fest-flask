@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Painel DB | Game Fest 2026{% endblock %}
+
+{% block content %}
+<section class="inner-page py-5 py-lg-6">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="section-title">PAINEL DE <span class="text-neonCyan text-glow-cyan">DADOS</span> 🗄️</h1>
+      <p class="text-secondary">Todos os registros persistidos no banco de dados SQLite da aplicação.</p>
+    </div>
+
+    <!-- Reservas de Ingressos -->
+    <div class="glass-panel p-4 rounded-4 mb-4">
+      <h2 class="font-gamer fs-4 text-neonPink mb-3">🎟️ RESERVAS DE PASSES ({{ reservas|length }})</h2>
+      {% if reservas %}
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr class="text-neonCyan">
+              <th>Código</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Classe</th>
+              <th>Qtd</th>
+              <th>Total</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in reservas %}
+            <tr>
+              <td><code class="text-neonCyan">{{ r.codigo_ingresso }}</code></td>
+              <td>{{ r.nome_completo }}</td>
+              <td>{{ r.email }}</td>
+              <td>{{ r.tipo_ingresso }}</td>
+              <td>{{ r.quantidade }}</td>
+              <td>R$ {{ "%.2f"|format(r.valor_total) }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('cancelar_reserva', reserva_id=r.id) }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-secondary mb-0">Nenhuma reserva de ingresso cadastrada ainda.</p>
+      {% endif %}
+    </div>
+
+    <!-- Inscrições em Campeonatos -->
+    <div class="glass-panel p-4 rounded-4 mb-4">
+      <h2 class="font-gamer fs-4 text-neonPurple mb-3">⚔️ INSCRIÇÕES EM CAMPEONATOS ({{ inscricoes|length }})</h2>
+      {% if inscricoes %}
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr class="text-neonCyan">
+              <th>Equipe / Player</th>
+              <th>Capitão</th>
+              <th>E-mail</th>
+              <th>Campeonato</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in inscricoes %}
+            <tr>
+              <td class="fw-bold">{{ i.nome_equipe }}</td>
+              <td>{{ i.capitao }}</td>
+              <td>{{ i.email }}</td>
+              <td><span class="badge bg-neonPurple">{{ i.campeonato.jogo }}</span></td>
+              <td>
+                <form method="POST" action="{{ url_for('cancelar_inscricao', inscricao_id=i.id) }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-secondary mb-0">Nenhuma equipe inscrita ainda.</p>
+      {% endif %}
+    </div>
+
+    <!-- Mensagens de Contato -->
+    <div class="glass-panel p-4 rounded-4">
+      <h2 class="font-gamer fs-4 text-neonCyan mb-3">💬 MENSAGENS DE CONTATO ({{ mensagens|length }})</h2>
+      {% if mensagens %}
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr class="text-neonCyan">
+              <th>Player Name</th>
+              <th>E-mail</th>
+              <th>Quest (Assunto)</th>
+              <th>Mensagem</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in mensagens %}
+            <tr>
+              <td class="fw-bold">{{ m.nome }}</td>
+              <td>{{ m.email }}</td>
+              <td><span class="badge bg-neonCyan text-dark">{{ m.assunto }}</span></td>
+              <td>{{ m.mensagem }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-secondary mb-0">Nenhuma mensagem enviada ainda.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Campeonatos | Game Fest 2026{% endblock %}
+
+{% block content %}
+<section class="inner-page py-5 py-lg-6">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="section-title">ARENA DE <span class="text-neonPurple text-glow-purple">CAMPEONATOS</span> ⚔️</h1>
+      <p class="text-secondary lead mx-auto section-copy">
+        Mostre suas habilidades, monte sua equipe e dispute por glória e premiações incríveis nos principais títulos do momento.
+      </p>
+    </div>
+
+    <!-- Cards gerados dinamicamente a partir do model Campeonato -->
+    <div class="row g-4 mb-5">
+      {% for camp in campeonatos %}
+      <div class="col-lg-4" id="{{ camp.ancora }}">
+        <div class="game-card h-100">
+          <div class="game-image">
+            <img src="{{ camp.imagem_url }}" alt="{{ camp.jogo }}">
+            {% if camp.cor == 'pink' %}
+              <span class="badge bg-neonPink">{{ camp.categoria }}</span>
+            {% elif camp.cor == 'cyan' %}
+              <span class="badge bg-neonCyan text-dark">{{ camp.categoria }}</span>
+            {% else %}
+              <span class="badge bg-neonPurple">{{ camp.categoria }}</span>
+            {% endif %}
+          </div>
+          <div class="p-4">
+            <h2 class="font-gamer fs-4 text-white">
+              {{ camp.titulo }}
+              {% if camp.cor == 'pink' %}
+                <span class="text-neonPink">{{ camp.destaque }}</span>
+              {% elif camp.cor == 'cyan' %}
+                <span class="text-neonCyan">{{ camp.destaque }}</span>
+              {% else %}
+                <span class="text-neonPurple">{{ camp.destaque }}</span>
+              {% endif %}
+            </h2>
+            <p class="text-secondary small">{{ camp.descricao }}</p>
+            <p class="small text-light mb-0">
+              Vagas preenchidas: <strong>{{ camp.inscricoes|length }} / {{ camp.vagas }}</strong>
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-4 gap-2">
+              <span class="fw-bold">{{ camp.premiacao }}</span>
+              <button type="button"
+                      class="btn-link-neon {{ camp.cor }} btn-selecionar-campeonato"
+                      data-campeonato-id="{{ camp.id }}">
+                Inscrever-se →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Formulário de Inscrição (Flask-WTF) + Lista de Equipes Inscritas -->
+    <div class="row g-4 mt-4" id="form-inscricao">
+      <div class="col-lg-5">
+        <div class="glass-panel p-4 rounded-4 h-100">
+          <h2 class="font-gamer fs-4 text-neonPurple mb-3">INSCREVER EQUIPE / PLAYER</h2>
+          <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+              {{ form.nome_equipe.label(class="form-label text-secondary") }}
+              {{ form.nome_equipe(class="form-control gamer-input", placeholder="Ex: Cyber Wolves") }}
+              {% for error in form.nome_equipe.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              {{ form.capitao.label(class="form-label text-secondary") }}
+              {{ form.capitao(class="form-control gamer-input", placeholder="Seu nome") }}
+              {% for error in form.capitao.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              {{ form.email.label(class="form-label text-secondary") }}
+              {{ form.email(class="form-control gamer-input", placeholder="capitao@email.com") }}
+              {% for error in form.email.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-4">
+              {{ form.campeonato_id.label(class="form-label text-secondary") }}
+              {{ form.campeonato_id(class="form-select gamer-input") }}
+              {% for error in form.campeonato_id.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            {{ form.submit(class="w-100 btn btn-scifi btn-neon-purple py-3 fw-bold") }}
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7" id="inscricoes">
+        <div class="glass-panel p-4 rounded-4 h-100">
+          <h2 class="font-gamer fs-4 text-neonCyan mb-3">
+            EQUIPES INSCRITAS ({{ inscricoes|length }})
+          </h2>
+          {% if inscricoes %}
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr class="text-neonCyan">
+                  <th>Equipe / Player</th>
+                  <th>Capitão</th>
+                  <th>Campeonato</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for insc in inscricoes %}
+                <tr>
+                  <td class="fw-bold">{{ insc.nome_equipe }}</td>
+                  <td>{{ insc.capitao }}</td>
+                  <td><span class="badge bg-neonPurple">{{ insc.campeonato.jogo }}</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+            <p class="text-secondary mb-0">Nenhuma equipe inscrita ainda. Seja a primeira a entrar na arena!</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
